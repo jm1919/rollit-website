@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RoleIT – Wir bringen ihre IT ins Rollen.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* ── MANUELLE EINSTELLUNGEN (kannst du direkt anpassen) ─ */
+  --top-left-logo-size: 70px;
+  --trust-gap: 0.2rem;
+  --trust-section-padding-top: 0.5rem;
+  --trust-section-padding-bottom: 0.5rem;
+  --trust-scroll-duration: 60s; /* Durchlaufbalken-Geschwindigkeit */
+  --hero-min-height: 60vh; /* Steuerung der Mindesthöhe des Hero-Bereichs, damit er auf kleinen Bildschirmen nicht zu groß wird */  
+  --hero-top-padding: 64px;
+  /*Steuerung Abstand zum unteren Rand des Viewports, damit der CTA-Button immer sichtbar bleibt, auch auf kleinen Bildschirmen*/
+  --hero-bottom-padding: 0.75rem; 
+  --section-padding-y: 2.5rem;
+
+  --bg: #fafafa;
+  --bg-alt: #f1f3f5;
+  --bg-card: #ffffff;
+  --bg-dark: #0f1720;
+  --bg-dark-card: #1a2332;
+  --accent: #0066ff;
+  --accent-soft: rgba(0,102,255,0.08);
+  --accent-mid: rgba(0,102,255,0.15);
+  --accent-hover: #0052cc;
+  --green: #00b368;
+  --green-soft: rgba(0,179,104,0.1);
+  --orange: #f59e0b;
+  --orange-soft: rgba(245,158,11,0.1);
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139,92,246,0.1);
+  --pink: #ec4899;
+  --pink-soft: rgba(236,72,153,0.1);
+  --teal: #14b8a6;
+  --teal-soft: rgba(20,184,166,0.1);
+  --text: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --border-hover: #d1d5db;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'Space Mono', monospace;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  /* ── HERO HINTERGRUNDBILD ──────────────────────────────── */
+  /* Lege dein Bild im Ordner "bilder/" ab und trage den     */
+  /* Dateinamen hier ein, z.B. hero-bg.jpg oder server.png   */
+  --hero-bg-image: url('bilder/hero-bg.jpg');
+  --hero-overlay-opacity: 0.6;
+  --hero-overlay-color: 17, 24, 39;
+
+  /* ── DEZENTE HINTERGRUND-BLOBS ─────────────────────────── */
+  --blob-blue: rgba(0, 102, 255, 0.12);
+  --blob-green: rgba(0, 179, 104, 0.1);
+  --blob-orange: rgba(245, 158, 11, 0.09);
+  --blob-violet: rgba(167, 139, 250, 0.1);
+
+  /* ── STAGGERED ANIMATION ───────────────────────────────── */
+  --stagger-delay: 100ms;
+
+  /* ── ABSCHNITTE EIN-/AUSBLENDEN ────────────────────────── */
+  /* block = sichtbar, none = ausgeblendet                    */
+  --show-hero: block;
+  --show-trust: block;
+  --show-problems: block;
+  --show-regulatorik: block;       /* NEU: Warum jetzt? */
+  --show-services: block;
+  --show-usps: block;              /* NEU: Warum RollIt? */
+  --show-calculator: block;
+  --show-future: block;
+  --show-process: block;
+  --show-starter: block;           /* NEU: Einstiegsangebot */
+  --show-certs: block;
+  --show-techpartner: block;       /* NEU: Technologie-Partner */
+  --show-testimonials: block;
+  --show-team: block;
+  --show-trainings: block;
+  --show-cta: block;
+
+  /* ── KALKULATOR EINSTELLUNG ────────────────────────────── */
+  /* Typische Einsparung laut Vertriebsstrategie: 15-25%     */
+  --calc-saving-percent: 0.20;     /* 20% = Mittelwert       */
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 2.5rem; height: 64px;
+  background: rgba(250,250,250,0.88); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo-area { display: flex; align-items: center; }
+.nav-logo-img {
+  height: var(--top-left-logo-size);
+  width: auto;
+  display: block;
+}
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 0.875rem; font-weight: 500; transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--accent);
+  border-radius: 1px; transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  color: #fff;
+  padding: 0.5rem 1.25rem; border-radius: 8px;
+  font-weight: 600; font-size: 0.85rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font);
+}
+.nav-cta:hover {
+  background: linear-gradient(135deg, var(--accent-hover), #7c3aed);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.35);
+}
+
+/* ── LAYOUT ── */
+section { position: relative; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 700;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 2.5px;
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 700;
+  line-height: 1.2; margin-bottom: 0.75rem; letter-spacing: -0.75px;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--text-secondary);
+  max-width: 560px; line-height: 1.7;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: var(--hero-min-height); display: flex; align-items: center;
+  padding-top: calc(var(--hero-top-padding) + 0.65rem);
+  padding-bottom: var(--hero-bottom-padding);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background-image: linear-gradient(120deg, rgba(15,23,32,0.38), rgba(15,23,32,0.12)), var(--hero-bg-image);
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: rgba(var(--hero-overlay-color), var(--hero-overlay-opacity));
+}
+.hero .container { position: relative; z-index: 2; }
+.hero-inner { display: flex; align-items: center; gap: 2.5rem; }
+.hero-text { flex: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.3rem 0.85rem; border-radius: 50px;
+  font-size: 0.75rem; color: #93c5fd; font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: #93c5fd; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700; line-height: 1.08; letter-spacing: -1.5px;
+  margin-bottom: 1.25rem; color: #fff;
+}
+.hero h1 em { font-style: normal; background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% 200%; animation: hero-grad 5s ease infinite; }
+@keyframes hero-grad { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.hero p {
+  font-size: 1.1rem; color: rgba(255,255,255,0.75);
+  max-width: 480px; line-height: 1.75; margin-bottom: 2rem;
+}
+.hero-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.hero .btn-outline { color: #fff; border-color: rgba(255,255,255,0.25); }
+.hero .btn-outline:hover { color: #60a5fa; border-color: #60a5fa; background: rgba(96,165,250,0.1); }
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 2.25rem;
+  padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat-number { font-size: 2rem; font-weight: 800; font-family: var(--mono); background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  color: #fff;
+  padding: 0.8rem 1.75rem; border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font); position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: width 0.5s, height 0.5s, top 0.5s, left 0.5s;
+  transform: translate(-50%,-50%);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-hover), #7c3aed);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+}
+.btn-primary:hover::after { width: 300px; height: 300px; }
+.btn-primary:active { transform: translateY(-1px) scale(1.01); }
+.btn-outline {
+  background: transparent; color: var(--text);
+  padding: 0.8rem 1.75rem; border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font);
+}
+.btn-outline:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,102,255,0.12);
+}
+.btn-outline:active { transform: translateY(-1px) scale(1.01); }
+
+.hero-visual {
+  flex: 0 0 380px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg); padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3); backdrop-filter: blur(16px);
+}
+.hv-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.hv-row:last-child { border-bottom: none; }
+.hv-dot { width: 8px; height: 8px; border-radius: 50%; }
+.hv-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+.hv-fill { height: 100%; border-radius: 3px; }
+.hv-label { font-size: 0.75rem; color: rgba(255,255,255,0.55); min-width: 70px; font-family: var(--mono); }
+.hv-val { font-size: 0.75rem; font-weight: 700; min-width: 35px; text-align: right; font-family: var(--mono); }
+
+/* ── TRUST ── */
+.trust {
+  padding: var(--trust-section-padding-top) 0 var(--trust-section-padding-bottom);
+  border-bottom: 1px solid var(--border);
+}
+.trust-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--trust-gap);
+}
+.trust-text { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+.trust-marquee {
+  position: relative;
+  width: 100%;
+  margin-left: 0;
+  overflow: hidden;
+  padding: 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+.trust-track {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  width: max-content;
+  animation: trust-scroll var(--trust-scroll-duration) linear infinite;
+}
+.trust-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 0.3rem;
+}
+.trust-logo-item img {
+  height: 34px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+html[data-logos-color="YES"] .trust-logo-item img {
+  filter: none;
+  opacity: 0.95;
+}
+.trust-logo-item.is-porsche {
+  height: 112px;
+}
+.trust-logo-item.is-porsche img {
+  height: 102px;
+}
+.trust-separator {
+  flex: 0 0 auto;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+  font-family: var(--mono);
+  line-height: 1;
+}
+.trust-empty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+@keyframes trust-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── PROBLEMS ── */
+.problems { padding: var(--section-padding-y) 0; }
+.problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.problem-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem;
+  transition: all 0.35s; position: relative; overflow: hidden;
+  border-top: 3px solid transparent;
+}
+.problem-card:nth-child(1) { border-top-color: var(--orange); }
+.problem-card:nth-child(2) { border-top-color: var(--accent); }
+.problem-card:nth-child(3) { border-top-color: var(--pink); }
+.problem-card:nth-child(4) { border-top-color: var(--green); }
+.problem-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.1); transform: translateY(-4px); }
+.problem-card:nth-child(1):hover { box-shadow: 0 8px 30px rgba(245,158,11,0.15); }
+.problem-card:nth-child(2):hover { box-shadow: 0 8px 30px rgba(0,102,255,0.15); }
+.problem-card:nth-child(3):hover { box-shadow: 0 8px 30px rgba(236,72,153,0.15); }
+.problem-card:nth-child(4):hover { box-shadow: 0 8px 30px rgba(0,179,104,0.15); }
+.problem-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; margin-bottom: 1rem;
+}
+.pi-1 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.pi-2 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.pi-3 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+.pi-4 { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.problem-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.problem-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* ── SERVICES ── */
+.services { padding: var(--section-padding-y) 0; background: var(--bg-alt); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+.service-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2.25rem;
+  transition: all 0.35s; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.service-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--teal)); }
+.service-card:nth-child(2)::before { background: linear-gradient(90deg, var(--green), #34d399); }
+.service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.service-card:nth-child(1):hover { box-shadow: 0 12px 35px rgba(0,102,255,0.12); }
+.service-card:nth-child(2):hover { box-shadow: 0 12px 35px rgba(0,179,104,0.12); }
+.service-tag {
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 700;
+  padding: 0.25rem 0.65rem; border-radius: 50px;
+  display: inline-block; margin-bottom: 1rem;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.st-blue { background: var(--accent-soft); color: var(--accent); }
+.st-green { background: var(--green-soft); color: var(--green); }
+.service-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.3px; }
+.service-card > p { color: var(--text-secondary); font-size: 0.925rem; line-height: 1.65; margin-bottom: 1.25rem; }
+.service-list { list-style: none; }
+.service-list li {
+  padding: 0.45rem 0; font-size: 0.875rem;
+  color: var(--text-secondary); display: flex; align-items: flex-start; gap: 0.6rem;
+}
+.service-list li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.service-card:nth-child(2) .service-list li::before { color: var(--green); }
+
+/* ── CALCULATOR ── */
+.calculator { padding: var(--section-padding-y) 0; }
+.calc-wrap {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2.5rem;
+  box-shadow: var(--shadow-sm); margin-top: 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  align-items: start;
+}
+.calc-input-area h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem; }
+.calc-field { margin-bottom: 1.25rem; }
+.calc-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
+.calc-field input, .calc-field select {
+  width: 100%; padding: 0.7rem 1rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  font-family: var(--font); font-size: 0.95rem;
+  background: var(--bg); color: var(--text);
+  transition: border-color 0.2s; outline: none;
+}
+.calc-field input:focus, .calc-field select:focus { border-color: var(--accent); }
+.calc-btn {
+  background: linear-gradient(135deg, var(--accent), var(--violet)); color: #fff;
+  padding: 0.7rem 1.5rem; border-radius: 8px;
+  font-weight: 600; font-size: 0.9rem;
+  border: none; cursor: pointer; font-family: var(--font);
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-top: 0.5rem;
+}
+.calc-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(0,102,255,0.3);
+}
+.calc-btn:active { transform: translateY(0) scale(1); }
+
+.calc-results { padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius); }
+.calc-results h3 {
+  font-size: 1.15rem; font-weight: 600; margin-bottom: 1.25rem;
+}
+.result-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.25rem; margin-bottom: 0.75rem;
+}
+.result-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+.result-value { font-size: 1.6rem; font-weight: 700; color: var(--accent); font-family: var(--mono); margin-top: 0.25rem; }
+.result-value.green { color: var(--green); }
+.result-note { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.3rem; }
+
+/* ── FUTURE ── */
+.future { padding: var(--section-padding-y) 0; background: var(--bg-alt); }
+.future-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2.5rem;
+  display: flex; gap: 3rem; align-items: center;
+  margin-top: 2.5rem; flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+.future-text { flex: 1; min-width: 280px; }
+.future-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--orange-soft); border: 1px solid rgba(245,158,11,0.2);
+  padding: 0.25rem 0.7rem; border-radius: 50px;
+  font-size: 0.7rem; color: var(--orange); font-weight: 600;
+  margin-bottom: 1rem;
+}
+.future-text h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.3px; }
+.future-text p { color: var(--text-secondary); font-size: 0.925rem; line-height: 1.7; margin-bottom: 0.75rem; }
+.future-chart {
+  flex: 0 0 300px; height: 200px;
+  background: var(--bg-alt); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem;
+  display: flex; flex-direction: column;
+}
+.fc-header { display: flex; gap: 0.35rem; margin-bottom: auto; }
+.fc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-hover); }
+.fc-bars { display: flex; align-items: flex-end; gap: 0.5rem; flex: 1; }
+.fc-bar { flex: 1; border-radius: 3px 3px 0 0; }
+
+/* ── PROCESS TIMELINE ── */
+.process-section { padding: var(--section-padding-y) 0; }
+
+.timeline {
+  position: relative;
+  margin-top: 3rem;
+  padding-bottom: 1rem;
+}
+/* Verlaufslinie in der Mitte */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom,
+    var(--accent) 0%, var(--teal) 25%, var(--violet) 50%, var(--pink) 75%, var(--green) 100%);
+  opacity: 0.35;
+  border-radius: 1px;
+}
+/* Einzelner Schritt */
+.tl-item {
+  display: flex; align-items: flex-start;
+  justify-content: flex-end;
+  padding-right: calc(50% + 3rem);
+  margin-bottom: 3rem;
+  position: relative;
+}
+.tl-item.tl-right {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: calc(50% + 3rem);
+}
+/* Kreis auf der Mittellinie */
+.tl-dot {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  top: 1rem;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 700;
+  color: #fff; z-index: 2;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.tl-item:hover .tl-dot { transform: translateX(-50%) scale(1.2); }
+
+/* Farben per data-color Attribut (automatisch aus JS gesetzt) */
+.tl-item[data-color="accent"] .tl-dot { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.tl-item[data-color="teal"]   .tl-dot { background: var(--teal);   box-shadow: 0 0 0 5px var(--teal-soft); }
+.tl-item[data-color="violet"] .tl-dot { background: var(--violet); box-shadow: 0 0 0 5px var(--violet-soft); }
+.tl-item[data-color="pink"]   .tl-dot { background: var(--pink);   box-shadow: 0 0 0 5px var(--pink-soft); }
+.tl-item[data-color="green"]  .tl-dot { background: var(--green);  box-shadow: 0 0 0 5px var(--green-soft); }
+
+/* Karte */
+.tl-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem 1.75rem;
+  max-width: 380px; width: 100%;
+  position: relative;
+  transition: all 0.35s cubic-bezier(.25,.46,.45,.94);
+}
+.tl-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+/* Farbiger oberer Rand */
+.tl-item[data-color="accent"] .tl-card { border-top: 3px solid var(--accent); }
+.tl-item[data-color="teal"]   .tl-card { border-top: 3px solid var(--teal); }
+.tl-item[data-color="violet"] .tl-card { border-top: 3px solid var(--violet); }
+.tl-item[data-color="pink"]   .tl-card { border-top: 3px solid var(--pink); }
+.tl-item[data-color="green"]  .tl-card { border-top: 3px solid var(--green); }
+
+/* Pfeil-Verbinder: linke Karte → zeigt nach rechts */
+.tl-item:not(.tl-right) .tl-card::before {
+  content: ''; position: absolute;
+  top: 1.25rem; right: -5px;
+  width: 10px; height: 10px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transform: rotate(-45deg);
+}
+/* Pfeil-Verbinder: rechte Karte → zeigt nach links */
+.tl-item.tl-right .tl-card::before {
+  content: ''; position: absolute;
+  top: 1.25rem; left: -5px;
+  width: 10px; height: 10px;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(-45deg);
+}
+
+.tl-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.tl-card p  { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* Mobile: alle Karten rechts, Linie links */
+@media (max-width: 680px) {
+  .timeline::before { left: 20px; transform: none; }
+  .tl-item,
+  .tl-item.tl-right {
+    justify-content: flex-start;
+    padding-left: 58px;
+    padding-right: 0;
+  }
+  .tl-dot { left: 20px; transform: translateX(-50%); }
+  .tl-item:hover .tl-dot { transform: translateX(-50%) scale(1.2); }
+  .tl-item:not(.tl-right) .tl-card::before,
+  .tl-item.tl-right .tl-card::before { display: none; }
+  .tl-card { max-width: 100%; }
+}
+
+/* ── CERTIFICATIONS ── */
+.certs { padding: var(--section-padding-y) 0; background: var(--bg-alt); }
+.certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.cert-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem; text-align: center;
+  transition: all 0.25s;
+}
+.cert-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.cert-icon {
+  width: 60px; height: 60px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem; font-size: 1.6rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cert-card:nth-child(1) .cert-icon { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.cert-card:nth-child(2) .cert-icon { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+.cert-card:nth-child(3) .cert-icon { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.cert-card:nth-child(4) .cert-icon { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+.cert-card:hover .cert-icon { transform: scale(1.1); }
+.cert-card:nth-child(1):hover .cert-icon { box-shadow: 0 6px 20px rgba(0,102,255,0.15); }
+.cert-card:nth-child(2):hover .cert-icon { box-shadow: 0 6px 20px rgba(0,179,104,0.15); }
+.cert-card:nth-child(3):hover .cert-icon { box-shadow: 0 6px 20px rgba(245,158,11,0.15); }
+.cert-card:nth-child(4):hover .cert-icon { box-shadow: 0 6px 20px rgba(139,92,246,0.15); }
+.cert-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; }
+.cert-card p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { padding: var(--section-padding-y) 0; }
+.test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.test-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem;
+  transition: all 0.35s; border-left: 3px solid transparent;
+}
+.test-card:nth-child(1) { border-left-color: var(--accent); }
+.test-card:nth-child(2) { border-left-color: var(--green); }
+.test-card:nth-child(3) { border-left-color: var(--violet); }
+.test-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.test-stars { color: #f59e0b; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
+.test-card blockquote {
+  font-size: 0.9rem; color: var(--text-secondary);
+  line-height: 1.65; font-style: italic; margin-bottom: 1.25rem;
+}
+.test-author { display: flex; align-items: center; gap: 0.65rem; }
+.test-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.75rem;
+}
+.ta-1 { background: var(--accent-soft); color: var(--accent); }
+.ta-2 { background: var(--green-soft); color: var(--green); }
+.ta-3 { background: var(--orange-soft); color: var(--orange); }
+.test-name { font-weight: 600; font-size: 0.85rem; }
+.test-role { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ── TEAM ── */
+.team { padding: var(--section-padding-y) 0; background: var(--bg-alt); }
+.team-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem; margin-top: 2.5rem;
+}
+.team-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: all 0.25s; text-align: center;
+}
+.team-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.team-photo {
+  width: 100%; aspect-ratio: 1 / 1;
+  background: var(--bg-alt);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem; color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+/* ── Foto einfügen: Ersetze den .team-photo Inhalt durch <img src="foto.jpg" style="width:100%;height:100%;object-fit:cover;"> ── */
+
+.team-photo-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.team-photo-hint { font-size: 0.7rem; font-family: var(--mono); letter-spacing: 0.5px; }
+.team-info { padding: 1.25rem; }
+.team-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+.team-role { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+.team-card:nth-child(1) .team-role { color: var(--accent); }
+.team-card:nth-child(2) .team-role { color: var(--teal); }
+.team-card:nth-child(3) .team-role { color: var(--violet); }
+.team-card:nth-child(4) .team-role { color: var(--pink); }
+.team-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; }
+@media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .team-grid { grid-template-columns: 1fr; } }
+
+/* ── TRAININGS ── */
+.trainings { padding: var(--section-padding-y) 0; background: var(--bg-dark); color: #fff; }
+.trainings .section-title { color: #fff; }
+.trainings .section-sub { color: #94a3b8; }
+.train-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.train-card {
+  background: var(--bg-dark-card); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); padding: 1.75rem;
+  transition: all 0.35s; position: relative; overflow: hidden;
+}
+.train-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.train-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), #60a5fa); }
+.train-card:nth-child(2)::before { background: linear-gradient(90deg, var(--green), #34d399); }
+.train-card:nth-child(3)::before { background: linear-gradient(90deg, var(--orange), #fbbf24); }
+.train-card:nth-child(4)::before { background: linear-gradient(90deg, var(--violet), #a78bfa); }
+.train-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.train-type {
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 0.75rem;
+}
+.tt-live { color: var(--accent); }
+.tt-online { color: var(--green); }
+.tt-workshop { color: var(--orange); }
+.train-card h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: #f1f5f9; }
+.train-card p { font-size: 0.85rem; color: #94a3b8; line-height: 1.6; margin-bottom: 1rem; }
+.train-meta { display: flex; gap: 1rem; }
+.train-meta span {
+  font-size: 0.7rem; color: #64748b; font-family: var(--mono);
+  display: flex; align-items: center; gap: 0.3rem;
+}
+
+/* ── CTA ── */
+.cta-section { padding: var(--section-padding-y) 0; }
+.cta-box {
+  background: linear-gradient(135deg, rgba(0,102,255,0.08), rgba(139,92,246,0.08), rgba(236,72,153,0.06));
+  border: 1px solid rgba(0,102,255,0.12);
+  border-radius: var(--radius-lg); padding: 3.5rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: rgba(139,92,246,0.06); filter: blur(80px); pointer-events: none;
+}
+.cta-box h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.75px; margin-bottom: 0.75rem; }
+.cta-box p { color: var(--text-secondary); max-width: 460px; margin: 0 auto 1.75rem; font-size: 1rem; line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center;
+}
+footer p { color: var(--text-muted); font-size: 0.8rem; }
+footer a { color: var(--accent); text-decoration: none; }
+
+/* ── DEZENTE HINTERGRUND-BLOBS ── */
+.has-blob { position: relative; overflow: hidden; }
+.has-blob > .container { position: relative; z-index: 1; }
+.blob { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(100px); z-index: 0; }
+
+/* ── STAGGERED FADE-IN ── */
+.stagger-1 { transition-delay: calc(var(--stagger-delay) * 1); }
+.stagger-2 { transition-delay: calc(var(--stagger-delay) * 2); }
+.stagger-3 { transition-delay: calc(var(--stagger-delay) * 3); }
+.stagger-4 { transition-delay: calc(var(--stagger-delay) * 4); }
+.stagger-5 { transition-delay: calc(var(--stagger-delay) * 5); }
+
+/* ── SECTION VISIBILITY (gesteuert über :root Variablen) ── */
+#s-hero { display: var(--show-hero); }
+#s-trust { display: var(--show-trust); }
+#s-problems { display: var(--show-problems); }
+#s-regulatorik { display: var(--show-regulatorik); }
+#s-services { display: var(--show-services); }
+#s-usps { display: var(--show-usps); }
+#s-calculator { display: var(--show-calculator); }
+#s-future { display: var(--show-future); }
+#s-process { display: var(--show-process); }
+#s-starter { display: var(--show-starter); }
+#s-certs { display: var(--show-certs); }
+#s-techpartner { display: var(--show-techpartner); }
+#s-testimonials { display: var(--show-testimonials); }
+#s-team { display: var(--show-team); }
+#s-trainings { display: var(--show-trainings); }
+#s-cta { display: var(--show-cta); }
+
+/* ── REGULATORIK SECTION ── */
+.reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.reg-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem;
+  transition: all 0.35s; position: relative; overflow: hidden;
+}
+.reg-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+.reg-card:nth-child(1)::before { background: linear-gradient(90deg, #dc2626, #f87171); }
+.reg-card:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), #fbbf24); }
+.reg-card:nth-child(3)::before { background: linear-gradient(90deg, var(--teal), #2dd4bf); }
+.reg-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.reg-status { font-family: var(--mono); font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; }
+.reg-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.reg-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+.reg-fact { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; margin: 0.75rem 0 0.25rem; }
+.reg-fact-label { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ── USP SECTION ── */
+.usp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.usp-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  text-align: center; transition: all 0.35s;
+}
+.usp-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.usp-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.75rem; font-size: 1.4rem; transition: transform 0.3s;
+}
+.usp-card:hover .usp-icon { transform: scale(1.15); }
+.usp-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+.usp-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── STARTER SECTION ── */
+.starter-box {
+  background: linear-gradient(135deg, rgba(0,102,255,0.04), rgba(139,92,246,0.04));
+  border: 2px solid var(--accent-mid);
+  border-radius: var(--radius-lg); padding: 2.5rem;
+  display: flex; gap: 3rem; align-items: center; margin-top: 2.5rem; flex-wrap: wrap;
+}
+.starter-info { flex: 1; min-width: 280px; }
+.starter-info h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.starter-info > p { color: var(--text-secondary); font-size: 0.925rem; line-height: 1.7; margin-bottom: 1rem; }
+.starter-price-box {
+  flex: 0 0 280px; text-align: center;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+.starter-price { font-family: var(--mono); font-size: 2.2rem; font-weight: 800; }
+.starter-price-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+/* ── TECH PARTNER SECTION ── */
+.partner-categories { display: flex; flex-direction: column; gap: 3rem; margin-top: 2.5rem; }
+.partner-category-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.3rem 0.85rem; border-radius: 99px; margin-bottom: 1.25rem;
+}
+.partner-category-label.iam { background: var(--accent-soft); color: var(--accent); }
+.partner-category-label.slm { background: var(--teal-soft); color: var(--teal); }
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+.partner-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem 1rem 1rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  text-align: center; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  cursor: default;
+}
+.partner-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+.partner-card.iam:hover { border-color: rgba(0,102,255,0.25); }
+.partner-card.slm:hover { border-color: rgba(20,184,166,0.25); }
+.partner-logo-wrap {
+  width: 96px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; overflow: hidden;
+}
+.partner-logo-wrap img {
+  width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+}
+.partner-logo-wrap.placeholder {
+  background: var(--bg-alt); border: 1px dashed var(--border);
+  color: var(--text-muted); font-size: 1.5rem;
+}
+.partner-name {
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--text-secondary); line-height: 1.2;
+}
+.partner-category-empty {
+  color: var(--text-muted); font-size: 0.85rem;
+  padding: 1.5rem; background: var(--bg-alt);
+  border-radius: var(--radius); text-align: center;
+  border: 1px dashed var(--border);
+}
+@media (max-width: 640px) {
+  .partner-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 1rem; }
+  .partner-logo-wrap { width: 80px; height: 48px; }
+}
+
+@media (max-width: 900px) {
+  .reg-grid { grid-template-columns: 1fr; }
+  .starter-box { flex-direction: column; }
+  .starter-price-box { flex: none; width: 100%; }
+}
+
+/* ── ANIMATIONS ── */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-inner { flex-direction: column; gap: 2rem; }
+  .hero-visual { flex: none; width: 100%; }
+  .calc-wrap { grid-template-columns: 1fr; }
+  .future-box { flex-direction: column; }
+  .future-chart { flex: none; width: 100%; }
+}
+@media (max-width: 640px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .container { padding: 0 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <div class="nav-logo-area">
+    <img src="bilder/roleit_clipped_v2.svg" alt="RollIt Logo" class="nav-logo-img">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#kalkulator">Einsparungen</a></li>
+    <li><a href="#prozess">Prozess</a></li>
+    <li><a href="#zertifikate">Zertifikate</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#schulungen">Schulungen</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Beratung anfragen</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<!-- HINTERGRUNDBILD: Lege ein IT-Bild als "hero-bg.jpg" in den Ordner "bilder/" -->
+<!-- Oder ändere den Dateinamen oben in :root bei --hero-bg-image                -->
+<section class="hero" id="s-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge"><span class="dot"></span> B2B IT-Beratung · ab 500 Mitarbeitern</div>
+        <h1>Rechte, Rollen &amp;<br />Lizenzen. <em>Einfach&nbsp;gemanagt.</em></h1>
+        <p>NIS2-Compliance, SAP IDM-Migration, Lizenzoptimierung — herstellerunabhängige Beratung, Implementierung und Managed Services für Unternehmen ab 500 Mitarbeitern.</p>
+        <div class="hero-buttons">
+          <a href="#kontakt" class="btn-primary">Kostenlose Erstberatung</a>
+          <a href="#leistungen" class="btn-outline">Leistungen ansehen →</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-number counter" data-target="150" data-suffix="+">0</div>
+            <div class="hero-stat-label">Implementierungen</div>
+          </div>
+          <div>
+            <div class="hero-stat-number counter" data-target="98" data-suffix="%">0</div>
+            <div class="hero-stat-label">Kundenzufriedenheit</div>
+          </div>
+          <div>
+            <div class="hero-stat-number counter" data-target="35" data-suffix="%">0</div>
+            <div class="hero-stat-label">Ø Kostenersparnis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TRUST BAR ═══════════ -->
+<section class="trust" id="s-trust">
+  <div class="container">
+    <div class="trust-inner">
+      <span class="trust-text">Vertraut von:</span>
+    </div>
+  </div>
+  <div class="trust-marquee" aria-label="Kundenlogos">
+    <div class="trust-track" id="trustTrack"></div>
+  </div>
+</section>
+
+<!-- ═══════════ PROBLEMS ═══════════ -->
+<section class="problems has-blob" id="s-problems">
+  <div class="blob" style="width:400px;height:400px;top:-10%;right:-8%;background:var(--blob-blue);"></div>
+  <div class="container">
+    <div class="section-label" style="color:var(--orange);">Herausforderungen</div>
+    <h2 class="section-title fade-up">Die Probleme, die wir lösen</h2>
+    <p class="section-sub fade-up">Großunternehmen stehen vor komplexen Herausforderungen bei Rechte-, Rollen- und Lizenzmanagement.</p>
+    <div class="problems-grid">
+      <div class="problem-card fade-up stagger-1">
+        <div class="problem-icon pi-1">🔓</div>
+        <h3>Unkontrollierte Zugriffsrechte</h3>
+        <p>Über 80% aller Datenpannen gehen auf schwache oder gestohlene Zugangsdaten zurück (IBM). Beim Offboarding oder Abteilungswechsel bleiben alte Rechte bestehen — ein massives Sicherheitsrisiko.</p>
+      </div>
+      <div class="problem-card fade-up stagger-2">
+        <div class="problem-icon pi-2">💸</div>
+        <h3>Versteckte Lizenzkosten</h3>
+        <p>Durchschnittlich 364 SaaS-Apps je Großunternehmen — 31% davon ungenutzt. 68% der Softwareausgaben entfallen auf Abonnements. Ohne Überblick zahlen Sie für Lizenzen, die niemand nutzt.</p>
+      </div>
+      <div class="problem-card fade-up stagger-3">
+        <div class="problem-icon pi-3">⏱️</div>
+        <h3>Zeitaufwändiges Onboarding</h3>
+        <p>Neue Mitarbeiter warten Tage auf Zugänge. MFA und Least-Privilege-Zugriffskontrolle fehlen häufig vollständig — Abteilungswechsel verursachen manuellen IT-Aufwand und Frustration.</p>
+      </div>
+      <div class="problem-card fade-up stagger-4">
+        <div class="problem-icon pi-4">📊</div>
+        <h3>Fehlende Transparenz</h3>
+        <p>Zunehmende Hersteller-Audits können Millionen kosten. Ohne zentrale Übersicht ist unklar, wer welche Rechte und Lizenzen hat — Compliance-Prüfungen werden zum Albtraum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ REGULATORIK / WARUM JETZT ═══════════ -->
+<section class="has-blob" id="s-regulatorik" style="padding:var(--section-padding-y) 0;background:var(--bg-alt);">
+  <div class="blob" style="width:350px;height:350px;top:-10%;left:-8%;background:rgba(220,38,38,0.05);"></div>
+  <div class="container">
+    <div class="section-label" style="color:#dc2626;">Warum jetzt handeln?</div>
+    <h2 class="section-title fade-up">Drei regulatorische Deadlines — keine Übergangsfrist</h2>
+    <p class="section-sub fade-up">Gesetzliche Vorgaben zwingen Unternehmen ab 500 Mitarbeitern zum sofortigen Handeln. Wer jetzt nicht plant, riskiert Bußgelder und persönliche Haftung.</p>
+    <div class="reg-grid">
+      <div class="reg-card fade-up stagger-1">
+        <div class="reg-status" style="color:#dc2626;">⚠ Sofort wirksam</div>
+        <h3>NIS2-Umsetzungsgesetz</h3>
+        <p>Seit Dezember 2025 in Kraft — keine Übergangsfrist. Persönliche GF-Haftung bei Verstößen.</p>
+        <div class="reg-fact" style="color:#dc2626;">29.500</div>
+        <div class="reg-fact-label">Unternehmen erstmals reguliert — das 6-fache der bisherigen Zahl</div>
+      </div>
+      <div class="reg-card fade-up stagger-2">
+        <div class="reg-status" style="color:var(--orange);">⏰ Deadline läuft</div>
+        <h3>SAP IDM End-of-Life</h3>
+        <p>Support endet Dezember 2027 — ohne Nachfolgeprodukt. Migration dauert 18–36 Monate.</p>
+        <div class="reg-fact" style="color:var(--orange);">Dez. 2027</div>
+        <div class="reg-fact-label">Wer 2026 nicht plant, verpasst die Deadline</div>
+      </div>
+      <div class="reg-card fade-up stagger-3">
+        <div class="reg-status" style="color:var(--teal);">✓ EU-weit verbindlich</div>
+        <h3>DORA — Finanzsektor</h3>
+        <p>Seit Januar 2025 verbindlich. BaFin verhängt bereits Bußgelder. Echtzeit-Zugriffsmonitoring gefordert.</p>
+        <div class="reg-fact" style="color:var(--teal);">19%</div>
+        <div class="reg-fact-label">aller Cyberangriffe in DE treffen den Finanzsektor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section class="services has-blob" id="leistungen" data-sid="s-services">
+  <div class="blob" style="width:350px;height:350px;bottom:-15%;left:-5%;background:var(--blob-green);"></div>
+  <div class="container">
+    <div class="section-label" style="color:var(--teal);">Leistungen</div>
+    <h2 class="section-title fade-up">Zwei Lösungen. Ein Partner.</h2>
+    <p class="section-sub fade-up">Von der Beratung über die Implementierung bis zum laufenden Support.</p>
+    <div class="services-grid">
+      <div class="service-card fade-up stagger-1">
+        <span class="service-tag st-blue">Core Service</span>
+        <h3>Identity &amp; Access Management (IAM)</h3>
+        <p>NIS2-Compliance, SAP IDM-Migration, DORA-konforme Zugriffskontrolle — herstellerunabhängig mit Microsoft Entra ID, Okta oder SailPoint.</p>
+        <ul class="service-list">
+          <li>NIS2-Compliance-Check &amp; Umsetzung</li>
+          <li>SAP IDM-Migration (End-of-Life Dez. 2027)</li>
+          <li>DORA-konformes Zugriffsmonitoring (Finanzsektor)</li>
+          <li>Automatisiertes Onboarding &amp; Offboarding</li>
+          <li>Managed IAM Services (laufender Betrieb)</li>
+        </ul>
+      </div>
+      <div class="service-card fade-up stagger-2">
+        <span class="service-tag st-green">Core Service</span>
+        <h3>Software License Management (SLM)</h3>
+        <p>Volle Kontrolle über Ihre SaaS-Landschaft — 15–25% typische Einsparung bei jährlichen Lizenzkosten.</p>
+        <ul class="service-list">
+          <li>SaaS-Wildwuchs analysieren &amp; bereinigen</li>
+          <li>Ungenutzte Lizenzen identifizieren (Ø 31% ungenutzt)</li>
+          <li>Hersteller-Audit-Vorbereitung &amp; Compliance</li>
+          <li>Dashboard für CFO/CIO-Transparenz</li>
+          <li>Laufende Lizenzoptimierung als Managed Service</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ WARUM RoleIT / USPs ═══════════ -->
+<section class="has-blob" id="s-usps" style="padding:var(--section-padding-y) 0;">
+  <div class="blob" style="width:300px;height:300px;bottom:-10%;right:-5%;background:var(--blob-blue);"></div>
+  <div class="container">
+    <div class="section-label" style="color:var(--accent);">Warum RoleIT?</div>
+    <h2 class="section-title fade-up">Was uns ausmacht</h2>
+    <div class="usp-grid">
+      <div class="usp-card fade-up stagger-1">
+        <div class="usp-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">🔗</div>
+        <h4>IAM + SLM aus einer Hand</h4>
+        <p>Einzigartiges Angebot: Identity Management und Lizenzmanagement integriert statt als getrennte Projekte.</p>
+      </div>
+      <div class="usp-card fade-up stagger-2">
+        <div class="usp-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">⚖️</div>
+        <h4>Herstellerunabhängig</h4>
+        <p>Entra ID, Okta, SailPoint oder Oracle — wir empfehlen, was wirklich zu Ihrem Unternehmen passt.</p>
+      </div>
+      <div class="usp-card fade-up stagger-3">
+        <div class="usp-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">📊</div>
+        <h4>Messbarer ROI</h4>
+        <p>BI-Dashboard zeigt Einsparpotenzial sofort. Typische Einsparung: 15–25% der jährlichen Lizenzkosten.</p>
+      </div>
+      <div class="usp-card fade-up stagger-4">
+        <div class="usp-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">🔄</div>
+        <h4>Full Lifecycle</h4>
+        <p>Beratung → Implementierung → Managed Service. Kein Projekt-Hopping — dauerhafte Partnerschaft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CALCULATOR ═══════════ -->
+<section class="calculator has-blob" id="kalkulator" data-sid="s-calculator">
+  <div class="blob" style="width:300px;height:300px;top:20%;right:-10%;background:var(--blob-violet);"></div>
+  <div class="container">
+    <div class="section-label" style="color:var(--violet);">Einsparpotenzial</div>
+    <h2 class="section-title fade-up">Was könnten Sie einsparen?</h2>
+    <p class="section-sub fade-up">Berechnen Sie das geschätzte Einsparpotenzial für Ihr Unternehmen.</p>
+    <div class="calc-wrap fade-up">
+      <div class="calc-input-area">
+        <h3>Ihre Unternehmensdaten</h3>
+        <div class="calc-field">
+          <label>Anzahl Mitarbeiter</label>
+          <input type="number" id="calcEmployees" value="1000" min="100" step="100" />
+        </div>
+        <div class="calc-field">
+          <label>Neueinstellungen pro Jahr (%)</label>
+          <input type="number" id="calcTurnover" value="10" min="1" max="50" step="1" />
+        </div>
+        <div class="calc-field">
+          <label>IT-Stunden pro Mitarbeiter (Berechtigungsvergabe)</label>
+          <input type="number" id="calcHours" value="4" min="1" max="24" step="0.5" />
+        </div>
+        <div class="calc-field">
+          <label>IT-Stundensatz (€)</label>
+          <input type="number" id="calcRate" value="80" min="30" max="200" step="5" />
+        </div>
+        <button class="calc-btn" onclick="calculate()">Einsparpotenzial berechnen</button>
+      </div>
+      <div class="calc-results">
+        <h3>Ihr geschätztes Einsparpotenzial</h3>
+        <div class="result-card">
+          <div class="result-label">Neueinstellungen / Jahr</div>
+          <div class="result-value green" id="resLicense">€ 720.000</div>
+          <div class="result-note">Anzahl Mitarbeiter × Fluktuationsrate</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">IT-Aufwand manuell / Jahr</div>
+          <div class="result-value" id="resTime">1.200 Stunden</div>
+          <div class="result-note">Neueinstellungen × Stunden pro Person</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">Einsparung durch Automatisierung / Jahr</div>
+          <div class="result-value green" id="resTotal">€ 816.000</div>
+          <div class="result-note">90% Reduktion durch IAM-Lösung (z.B. Entra ID, Okta)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FUTURE / BI ═══════════ -->
+<section class="future" id="zukunft" data-sid="s-future">
+  <div class="container">
+    <div class="section-label" style="color:var(--pink);">Ausblick</div>
+    <h2 class="section-title fade-up">Die Zukunft: Datengesteuerte Entscheidungen</h2>
+    <div class="future-box fade-up">
+      <div class="future-text">
+        <div class="future-pill">🚀 In Entwicklung</div>
+        <h3>Business Intelligence &amp; Analytics</h3>
+        <p>Unser geplantes BI-Tool gibt Ihnen volle Transparenz: Wo sind Ihre Lizenzen? Wie viele sind verfügbar? Welche Bereiche wachsen?</p>
+        <p>Treffen Sie datenbasierte Vorhersagen und planen Sie proaktiv — verknüpft mit Ihrem Rechte- und Lizenzmanagement.</p>
+      </div>
+      <div class="future-chart">
+        <div class="fc-header"><span class="fc-dot"></span><span class="fc-dot"></span><span class="fc-dot"></span></div>
+        <div class="fc-bars">
+          <div class="fc-bar" style="height:35%;background:#a78bfa;opacity:.5;"></div>
+          <div class="fc-bar" style="height:55%;background:#a78bfa;opacity:.6;"></div>
+          <div class="fc-bar" style="height:45%;background:#a78bfa;opacity:.55;"></div>
+          <div class="fc-bar" style="height:75%;background:#a78bfa;opacity:.7;"></div>
+          <div class="fc-bar" style="height:60%;background:#a78bfa;opacity:.65;"></div>
+          <div class="fc-bar" style="height:90%;background:var(--accent);"></div>
+          <div class="fc-bar" style="height:70%;background:#a78bfa;opacity:.6;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROCESS ZEITSTRAHL ═══════════ -->
+<section class="process-section has-blob" id="prozess">
+  <div class="blob" style="width:350px;height:350px;bottom:-15%;right:-8%;background:rgba(236,72,153,0.07);"></div>
+  <div class="container">
+    <div class="section-label" style="color:var(--accent);">Zusammenarbeit</div>
+    <h2 class="section-title fade-up">So arbeiten wir zusammen</h2>
+    <div class="timeline" id="process-timeline"></div>
+
+    <script>
+      // ─────────────────────────────────────────────────────────────
+      // "So arbeiten wir zusammen" — Schritte hier bearbeiten/ergänzen
+      // Einfach ein neues Objekt { title, text } hinzufügen — der Rest
+      // (Nummerierung, Stagger-Animation, Farbe) wird automatisch gesetzt.
+      // ─────────────────────────────────────────────────────────────
+      const processSteps = [
+        {
+          title: "Erstgespräch & Analyse",
+          text:  "Kennenlernen Ihrer IT-Landschaft und Herausforderungen. Kostenlos und unverbindlich."
+        },
+        {
+          title: "Anbieterauswahl & Konzept",
+          text:  "Empfehlung des passenden Anbieters und maßgeschneidertes Konzept."
+        },
+        {
+          title: "Implementierung",
+          text:  "Schrittweise Integration in Ihre Infrastruktur — ohne Betriebsunterbrechung."
+        },
+        {
+          title: "Schulung & Go-Live",
+          text:  "Umfassende Schulung und begleiteter Go-Live für reibungslosen Übergang."
+        },
+        {
+          title: "Support & Optimierung",
+          text:  "Dauerhafte Betreuung mit Updates und kontinuierlicher Optimierung."
+        },
+        // Neuen Schritt hinzufügen? Einfach hier ein weiteres Objekt einfügen:
+        // { title: "Titel des Schritts", text: "Beschreibung des Schritts." },
+      ];
+      // ─────────────────────────────────────────────────────────────
+
+      const tlColors = ["accent", "teal", "violet", "pink", "green"];
+      const tlContainer = document.getElementById("process-timeline");
+      processSteps.forEach((step, i) => {
+        const num     = String(i + 1).padStart(2, "0");
+        const color   = tlColors[i % tlColors.length];
+        const isRight = i % 2 === 1;
+        const rightCls = isRight ? " tl-right" : "";
+        const stagger  = i < 5 ? ` stagger-${i + 1}` : "";
+        tlContainer.insertAdjacentHTML("beforeend", `
+          <div class="tl-item${rightCls} fade-up${stagger}" data-color="${color}">
+            <div class="tl-dot">${num}</div>
+            <div class="tl-card">
+              <h4>${step.title}</h4>
+              <p>${step.text}</p>
+            </div>
+          </div>`);
+      });
+    </script>
+  </div>
+</section>
+
+
+<!-- ═══════════ EINSTIEGSANGEBOT ═══════════ -->
+<section class="has-blob" id="s-starter" style="padding:var(--section-padding-y) 0;background:var(--bg-alt);">
+  <div class="blob" style="width:300px;height:300px;top:10%;left:-8%;background:var(--blob-violet);"></div>
+  <div class="container">
+    <div class="section-label" style="color:var(--green);">Einstiegsangebot</div>
+    <h2 class="section-title fade-up">Starten Sie risikofrei — mit unserem NIS2-Compliance-Check</h2>
+    <p class="section-sub fade-up">Der ideale erste Schritt: In wenigen Tagen wissen Sie, wo Ihr Unternehmen steht und was zu tun ist.</p>
+    <div class="starter-box fade-up">
+      <div class="starter-info">
+        <h3>NIS2-Compliance-Check</h3>
+        <p>Umfassende Bestandsaufnahme Ihrer aktuellen IAM-Landschaft, Gap-Analyse gegen NIS2-Anforderungen und konkreter Maßnahmenplan — priorisiert nach Risiko und Aufwand.</p>
+        <ul class="service-list">
+          <li>IST-Analyse Ihrer Zugriffsstrukturen</li>
+          <li>Gap-Analyse gegen NIS2 &amp; BSI-Grundschutz</li>
+          <li>Priorisierter Maßnahmenplan</li>
+          <li>Management-Summary für die Geschäftsführung</li>
+          <li>Optionaler Folgetermin zur Umsetzungsplanung</li>
+        </ul>
+      </div>
+      <div class="starter-price-box">
+        <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">Ab</div>
+        <div class="starter-price" style="background:linear-gradient(135deg,var(--accent),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">5.000 €</div>
+        <div class="starter-price-sub">je nach Unternehmensgröße (bis 10.000 €)</div>
+        <div style="margin-top:1.25rem;">
+          <a href="#kontakt" class="btn-primary" style="display:inline-block;">Jetzt anfragen →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CERTIFICATIONS ═══════════ -->
+<section class="certs" id="zertifikate" data-sid="s-certs">
+  <div class="container">
+    <div class="section-label">Zertifizierungen &amp; Kompetenzen</div>
+    <h2 class="section-title fade-up">Geprüfte Qualität &amp; Expertise</h2>
+    <p class="section-sub fade-up">Unsere Zertifizierungen stehen für höchste Standards in Beratung und Implementierung.</p>
+    <div class="certs-grid">
+      <div class="cert-card fade-up stagger-1">
+        <div class="cert-icon">🛡️</div>
+        <h4>ISO 27001</h4>
+        <p>Zertifiziertes Informationssicherheits-Management</p>
+      </div>
+      <div class="cert-card fade-up stagger-2">
+        <div class="cert-icon">✅</div>
+        <h4>ITIL v4 Foundation</h4>
+        <p>IT-Service-Management nach internationalen Best Practices</p>
+      </div>
+      <div class="cert-card fade-up stagger-4">
+        <div class="cert-icon">🔒</div>
+        <h4>DSGVO-Konformität</h4>
+        <p>Vollständig DSGVO-konforme Prozesse und Beratung</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ TECHNOLOGIE-PARTNER ═══════════
+     ┌─ SO WERDEN PARTNER HINZUGEFÜGT ─────────────────────────────────────┐
+     │  1. Logo-Bild in den passenden Ordner legen:                        │
+     │     • Technologie-Partner/IAM/   → IAM-Partner                     │
+     │     • Technologie-Partner/SLM/   → SLM-Partner                     │
+     │  2. Dateinamen unten im <script id="partner-config"> eintragen.     │
+     │     Die "name"-Angabe erscheint als Beschriftung unter dem Logo.    │
+     │     Das Grid passt sich automatisch an die Anzahl der Einträge an.  │
+     └──────────────────────────────────────────────────────────────────── -->
+
+<script id="partner-config" type="application/json">
+{
+  "iam": [
+    { "file": "microsoft.png",  "name": "Microsoft Entra ID" },
+    { "file": "okta.png",       "name": "Okta" },
+    { "file": "sailpoint.png",  "name": "SailPoint" },
+    { "file": "oracle.png",     "name": "Oracle Identity" },
+    { "file": "sap.png",        "name": "SAP IDM" }
+  ],
+  "slm": [
+    { "file": "flexera.png",  "name": "Flexera" },
+    { "file": "snowatlas.png",       "name": "Snow Atlas" },
+    { "file": "servicenow.png",  "name": "ServiceNow SAM" },
+    { "file": "usu.png",     "name": "USU" },
+    { "file": "torri.png",     "name": "Torri" }
+    ]
+}
+</script>
+
+<section id="s-techpartner" style="padding:var(--section-padding-y) 0;">
+  <div class="container">
+    <div class="section-label" style="color:var(--teal);">Technologie-Partner</div>
+    <h2 class="section-title fade-up">Herstellerunabhängig — die führenden Plattformen</h2>
+    <p class="section-sub fade-up">Wir sind an keinen Hersteller gebunden und empfehlen die Lösung, die wirklich zu Ihrem Unternehmen passt.</p>
+    <div class="partner-categories" id="partner-categories"></div>
+  </div>
+</section>
+
+<script>
+(function() {
+  var BASE = 'Technologie-Partner/';
+  var cfg  = JSON.parse(document.getElementById('partner-config').textContent);
+
+  var categories = [
+    { key: 'iam', label: 'IAM – Identity & Access Management', partners: cfg.iam },
+    { key: 'slm', label: 'SLM – Software Lizenz Management',   partners: cfg.slm }
+  ];
+
+  var container = document.getElementById('partner-categories');
+
+  categories.forEach(function(cat, ci) {
+    var wrap = document.createElement('div');
+    wrap.className = 'fade-up';
+    if (ci > 0) wrap.classList.add('stagger-' + (ci + 1));
+
+    var badge = document.createElement('div');
+    badge.className = 'partner-category-label ' + cat.key;
+    badge.textContent = cat.label;
+    wrap.appendChild(badge);
+
+    if (!cat.partners || cat.partners.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'partner-category-empty';
+      empty.textContent = 'Noch keine Partner hinterlegt – Logos in den Ordner ' + BASE + cat.key.toUpperCase() + '/ legen und oben eintragen.';
+      wrap.appendChild(empty);
+    } else {
+      var grid = document.createElement('div');
+      grid.className = 'partner-grid';
+
+      cat.partners.forEach(function(p, i) {
+        var card = document.createElement('div');
+        card.className = 'partner-card fade-up stagger-' + ((i % 5) + 1) + ' ' + cat.key;
+
+        var logoWrap = document.createElement('div');
+        logoWrap.className = 'partner-logo-wrap';
+
+        var img = document.createElement('img');
+        img.src = BASE + cat.key.toUpperCase() + '/' + p.file;
+        img.alt = p.name + ' Logo';
+        img.loading = 'lazy';
+        img.onerror = function() {
+          logoWrap.classList.add('placeholder');
+          logoWrap.innerHTML = '🖼';
+        };
+        logoWrap.appendChild(img);
+
+        var name = document.createElement('div');
+        name.className = 'partner-name';
+        name.textContent = p.name;
+
+        card.appendChild(logoWrap);
+        card.appendChild(name);
+        grid.appendChild(card);
+      });
+
+      wrap.appendChild(grid);
+    }
+
+    container.appendChild(wrap);
+  });
+})();
+</script>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ --> 
+<section class="testimonials has-blob" id="referenzen" data-sid="s-testimonials">
+  <div class="blob" style="width:350px;height:350px;bottom:-10%;left:-8%;background:var(--blob-orange);"></div>
+  <div class="container">
+    <div class="section-label">Kundenstimmen</div>
+    <h2 class="section-title fade-up">Was unsere Kunden sagen</h2>
+        <p class="section-sub fade-up">Bewertungen wurden durch KI generiert</p>
+
+    <div class="test-grid">
+      <div class="test-card fade-up stagger-1">
+        <div class="test-stars">★★★★★</div>
+        <blockquote>„Dank RoleIT haben wir unsere Lizenzkosten um 40% gesenkt und das Onboarding von 5 Tagen auf wenige Stunden verkürzt."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar ta-1">MK</div>
+          <div><div class="test-name">Dr. Michael Krause</div><div class="test-role">CTO — TechVision AG</div></div>
+        </div>
+      </div>
+      <div class="test-card fade-up stagger-2">
+        <div class="test-stars">★★★★★</div>
+        <blockquote>„Das Rechte-Management hat unsere Sicherheitsstandards auf ein neues Level gehoben. Endlich wissen wir, wer auf was Zugriff hat."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar ta-2">SW</div>
+          <div><div class="test-name">Sandra Weber</div><div class="test-role">Head of IT — LogiPlan GmbH</div></div>
+        </div>
+      </div>
+      <div class="test-card fade-up stagger-3">
+        <div class="test-stars">★★★★★</div>
+        <blockquote>„Professionelle Beratung, schnelle Implementierung und ein Support-Team, das wirklich erreichbar ist."</blockquote>
+        <div class="test-author">
+          <div class="test-avatar ta-3">JH</div>
+          <div><div class="test-name">Jonas Hoffmann</div><div class="test-role">IT-Leiter — NordStahl SE</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TEAM ═══════════ -->
+<section class="team has-blob" id="team" data-sid="s-team">
+  <div class="blob" style="width:400px;height:400px;top:-10%;left:-5%;background:rgba(139,92,246,0.06);"></div>
+  <div class="container">
+    <div class="section-label">Unser Team</div>
+    <h2 class="section-title fade-up">Die Menschen hinter RoleIT</h2>
+    <p class="section-sub fade-up">Vier Experten, ein Ziel — Ihr Rechte-, Rollen- und Lizenzmanagement einfach zu machen.</p>
+    <div class="team-grid">
+
+      <div class="team-card fade-up stagger-1">
+        <div class="team-photo">
+          <img src="bilder/jm.png" style="width:100%;height:100%;object-fit:cover;" alt="Jarne Möller">
+        </div>
+        <div class="team-info">
+          <div class="team-name">Jarne Möller</div>
+          <div class="team-role">Geschäftsführung / CEO</div>
+        </div>
+      </div>
+
+      <div class="team-card fade-up stagger-2">
+        <div class="team-photo">
+          <img src="bilder/mr.png" style="width:100%;height:100%;object-fit:cover;" alt="Moritz Rüdiger">
+        </div>
+        <div class="team-info">
+          <div class="team-name">Moritz Rüdiger</div>
+          <div class="team-role">Geschäftsführung / Vertriebsleitung</div>
+        </div>
+      </div>
+
+      <div class="team-card fade-up stagger-3">
+        <div class="team-photo">
+          <img src="bilder/jb.png" style="width:100%;height:100%;object-fit:cover;" alt="Joshua Bartenbach">
+        </div>
+        <div class="team-info">
+          <div class="team-name">Joshua Bartenbach</div>
+          <div class="team-role">CFO</div>
+        </div>
+      </div>
+
+      <div class="team-card fade-up stagger-4">
+        <div class="team-photo">
+          <img src="bilder/mb.png" style="width:100%;height:100%;object-fit:cover;" alt="Marcel Boetcher">
+        </div>
+        <div class="team-info">
+          <div class="team-name">Marcel Böttcher</div>
+          <div class="team-role">Geschäftsführung / Marketing</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TRAININGS ═══════════ -->
+<section class="trainings" id="schulungen" data-sid="s-trainings">
+  <div class="container">
+    <div class="section-label" style="color:#22d3ee;">Schulungsangebot</div>
+    <h2 class="section-title fade-up">Unsere Schulungen &amp; Workshops</h2>
+    <p class="section-sub fade-up">Praxisnahe Trainings für Ihr Team — damit das Wissen im Unternehmen bleibt.</p>
+    <div class="train-grid">
+      <div class="train-card fade-up stagger-1">
+        <div class="train-type tt-live">Präsenzschulung</div>
+        <h4>Rechte- &amp; Rollenmanagement Grundlagen</h4>
+        <p>Einführung in Best Practices für Berechtigungsstrukturen, Rollenkonzepte und Least-Privilege-Prinzipien.</p>
+        <div class="train-meta">
+          <span>📅 2 Tage</span>
+          <span>👥 max. 15 Teilnehmer</span>
+        </div>
+      </div>
+      <div class="train-card fade-up stagger-2">
+        <div class="train-type tt-online">Online-Kurs</div>
+        <h4>Lizenzmanagement für IT-Verantwortliche</h4>
+        <p>Strategien zur Lizenzoptimierung, Compliance-Anforderungen und Tool-gestützte Verwaltung im Überblick.</p>
+        <div class="train-meta">
+          <span>📅 4 Module à 2h</span>
+          <span>💻 Remote</span>
+        </div>
+      </div>
+      <div class="train-card fade-up stagger-3">
+        <div class="train-type tt-workshop">Workshop</div>
+        <h4>Onboarding- &amp; Offboarding-Prozesse</h4>
+        <p>Praktischer Workshop zur Automatisierung von Mitarbeiter-Lebenszyklen mit Fokus auf Rechte-Vergabe und -Entzug.</p>
+        <div class="train-meta">
+          <span>📅 1 Tag</span>
+          <span>🛠️ Hands-on</span>
+        </div>
+      </div>
+      <div class="train-card fade-up stagger-4">
+        <div class="train-type tt-live">Präsenzschulung</div>
+        <h4>IT-Sicherheit &amp; Compliance</h4>
+        <p>Sicherheitsrichtlinien, Audit-Vorbereitung und Compliance-Frameworks — praxisnah vermittelt für Ihr Team.</p>
+        <div class="train-meta">
+          <span>📅 1,5 Tage</span>
+          <span>👥 max. 12 Teilnehmer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta-section" id="kontakt" data-sid="s-cta">
+  <div class="container">
+    <div class="cta-box fade-up">
+      <h2>Das NIS2-Fenster ist offen — jetzt Partner werden</h2>
+      <p>Wer sich jetzt als kompetenter Partner etabliert, profitiert von einem mehrjährigen Nachfragezyklus. Starten Sie mit unserem kostenlosen Erstgespräch.</p>
+      <a href="/cdn-cgi/l/email-protection#096266677d68627d497b666565607d246a66677a7c657d60676e276d6c" class="btn-primary">Jetzt Beratung anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="container">
+    <p>© 2026 RoleIT Consulting · Rechte, Rollen &amp; Lizenzen. Einfach gemanagt. · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></p>
+  </div>
+</footer>
+
+<!-- ═══════════ JS ═══════════ -->
+<script>
+// MANUELLE EINSTELLUNGEN: Diese Werte kannst du direkt anpassen.
+var MANUAL_SETTINGS = {
+  logosColor: 'NO', // YES = farbig, NO = grau
+  trustMinItems: 24, // Mehr Elemente = stabilere volle Balkenbreite
+  itCostPerHour: 80, // Euro pro IT-Stunde fuer den Rechner
+  counterDurationMs: 2000 // Dauer fuer Hochzaehl-Animation (ms), hoeher = langsamer
+};
+
+document.documentElement.setAttribute('data-logos-color', MANUAL_SETTINGS.logosColor);
+
+function isImageFile(name) {
+  return /\.(svg|png|jpe?g|webp|gif)$/i.test(name || '');
+}
+
+function labelFromFileName(filePath) {
+  var base = filePath.split('/').pop() || 'Logo';
+  return base.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Logo';
+}
+
+function normalizeLogoPath(href) {
+  if (!href) return '';
+  var clean = href.split('#')[0].split('?')[0];
+  if (!clean || clean.endsWith('/')) return '';
+  var fileName = decodeURIComponent(clean.split('/').pop() || '');
+  if (!isImageFile(fileName)) return '';
+  return 'logos/' + fileName;
+}
+
+async function getLogoFiles() {
+  // Primary: parse directory listing if the web server exposes it.
+  try {
+    var dirRes = await fetch('logos/', { cache: 'no-store' });
+    if (dirRes.ok) {
+      var html = await dirRes.text();
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var links = Array.from(doc.querySelectorAll('a[href]')).map(function (a) {
+        return normalizeLogoPath(a.getAttribute('href'));
+      }).filter(Boolean);
+
+      var unique = Array.from(new Set(links));
+      if (unique.length) return unique;
+    }
+  } catch (e) {
+    // Fallback below.
+  }
+
+  // Fallback: optional manifest file logos/logos.json with an array of filenames.
+  try {
+    var manifestRes = await fetch('logos/logos.json', { cache: 'no-store' });
+    if (manifestRes.ok) {
+      var data = await manifestRes.json();
+      if (Array.isArray(data)) {
+        return data.map(function (name) {
+          return normalizeLogoPath(name);
+        }).filter(Boolean);
+      }
+    }
+  } catch (e2) {
+    // No manifest available.
+  }
+
+  return [];
+}
+
+function renderTrustedLogos(files) {
+  var track = document.getElementById('trustTrack');
+  if (!track) return;
+
+  track.innerHTML = '';
+  if (!files.length) {
+    var empty = document.createElement('span');
+    empty.className = 'trust-empty';
+    empty.textContent = 'Lege Logos in /logos ab (png, jpg, svg, webp, gif).';
+    track.appendChild(empty);
+    return;
+  }
+
+  var base = files.slice();
+  // Ensure one animation half is at least viewport-wide to avoid visible gaps.
+  var minItems = MANUAL_SETTINGS.trustMinItems;
+  while (base.length < minItems) {
+    base = base.concat(files);
+  }
+
+  var doubled = base.concat(base);
+  doubled.forEach(function (filePath, idx) {
+    if (idx > 0) {
+      var sep = document.createElement('span');
+      sep.className = 'trust-separator';
+      sep.textContent = idx === base.length ? '||' : '|';
+      track.appendChild(sep);
+    }
+
+    var item = document.createElement('div');
+    item.className = 'trust-logo-item';
+    if (/porsche/i.test(filePath) && /\.png$/i.test(filePath)) {
+      item.classList.add('is-porsche');
+    }
+
+    var img = document.createElement('img');
+    img.src = filePath;
+    img.alt = labelFromFileName(filePath);
+    img.loading = 'lazy';
+
+    item.appendChild(img);
+    track.appendChild(item);
+  });
+}
+
+async function loadTrustedLogos() {
+  var files = await getLogoFiles();
+  renderTrustedLogos(files);
+}
+
+// Scroll animations with fallback
+(function() {
+  function initAnimations() {
+    var els = document.querySelectorAll('.fade-up');
+    if (!els.length) return;
+
+    // Try IntersectionObserver
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+      els.forEach(function (el) { observer.observe(el); });
+    } else {
+      // Fallback: show all immediately
+      els.forEach(function (el) { el.classList.add('visible'); });
+    }
+
+    // Safety fallback: after 2s make everything visible regardless
+    setTimeout(function() {
+      document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el) {
+        el.classList.add('visible');
+      });
+    }, 2000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { initAnimations(); calculate(); loadTrustedLogos(); animateCounters(); });
+  } else {
+    initAnimations(); calculate(); loadTrustedLogos(); animateCounters();
+  }
+})();
+
+// Savings calculator - Einsparpotenzial Rechner
+function calculate() {
+  const employees = +document.getElementById('calcEmployees').value;
+  const turnover  = +document.getElementById('calcTurnover').value;
+  const hours     = +document.getElementById('calcHours').value;
+  const rate      = +document.getElementById('calcRate').value;
+
+  const hires      = Math.round(employees * turnover / 100);
+  const totalHours = hires * hours;
+  const costManual = totalHours * rate;
+  const savings    = Math.round(costManual * 0.90);
+  const costAuto   = Math.round(costManual * 0.10);
+
+  document.getElementById('resLicense').textContent = hires.toLocaleString('de-DE') + ' Personen';
+  document.getElementById('resTime').textContent    = totalHours.toLocaleString('de-DE') + ' Stunden';
+  document.getElementById('resTotal').textContent   = '€ ' + savings.toLocaleString('de-DE');
+}
+
+// Animated number counters
+function animateCounters() {
+  var counters = document.querySelectorAll('.counter');
+  if (!counters.length) return;
+
+  var counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      if (el.dataset.counted === 'true') return;
+      el.dataset.counted = 'true';
+
+      var target = parseInt(el.dataset.target) || 0;
+      var suffix = el.dataset.suffix || '';
+      var duration = MANUAL_SETTINGS.counterDurationMs;
+      var start = performance.now();
+
+      function step(now) {
+        var elapsed = now - start;
+        var progress = Math.min(elapsed / duration, 1);
+        // ease-out cubic
+        var ease = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(target * ease);
+        el.textContent = current.toLocaleString('de-DE') + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(function(c) { counterObserver.observe(c); });
+}
+
+// Section visibility: sections with data-sid use that, otherwise use their own id
+// CSS variables in :root control visibility (block/none)
+function applySectionVisibility() {
+  document.querySelectorAll('[id^="s-"], [data-sid^="s-"]').forEach(function(sec) {
+    var vid = sec.dataset.sid || sec.id;
+    if (!vid) return;
+    var prop = '--show-' + vid.replace('s-','');
+    var val = getComputedStyle(document.documentElement).getPropertyValue(prop).trim();
+    if (val === 'none') sec.style.display = 'none';
+  });
+}
+
+// Also add to nav links
+var navLinks = document.querySelector('.nav-links');
+if (navLinks) {
+  // Add new nav items for new sections
+  var regLink = document.createElement('li');
+  regLink.innerHTML = '<a href="#s-regulatorik">Regulatorik</a>';
+  var uspLink = document.createElement('li');
+  uspLink.innerHTML = '<a href="#s-usps">Warum wir</a>';
+  // Insert after Leistungen
+  var leistungenLink = navLinks.querySelector('a[href="#leistungen"]');
+  if (leistungenLink && leistungenLink.parentElement.nextSibling) {
+    navLinks.insertBefore(uspLink, leistungenLink.parentElement.nextSibling);
+  }
+}
+
+applySectionVisibility();
+</script>
+
+</body>
+</html>
